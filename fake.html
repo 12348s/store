@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake Store Products</title>
+
+<style>
+</style>
+</head>
+<body>
+
+<h1>Fake Store Products</h1>
+
+<div class="products" id="products"></div>
+
+<script>
+async function loadProducts() {
+    const res = await fetch("https://fakestoreapi.com/products");
+    const products = await res.json();
+
+    const container = document.getElementById("products");
+
+    products.forEach(product => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${product.image}" alt="${product.title}">
+                <h3>${product.title}</h3>
+                <div class="price">$${product.price}</div>
+                <div class="category">${product.category}</div>
+                <p>${product.description}</p>
+                <button>Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
